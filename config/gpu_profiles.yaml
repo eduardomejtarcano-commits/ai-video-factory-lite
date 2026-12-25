@@ -1,0 +1,75 @@
+# GPU Smart Engine — Verified Hardware Profiles (Lite Edition)
+# Compute-unit estimates are indicative only; always check current Colab rates.
+
+profiles:
+  cpu_mock:
+    label: "CPU / Local Validation Mode (No CUDA GPU)"
+    min_vram_gb: 0
+    max_vram_gb: 7.9
+    recommended_budget_gb: 0.0
+    colab_units_per_hour: 0.0
+    usd_per_hour_est: 0.0
+    supported_video_engines: ["none"]
+    default_resolution: [1280, 720]
+    i2v_resolution: [640, 360]
+    i2v_resolution_prod: [640, 360]
+    i2v_frames_preview: 25
+    i2v_frames_prod: 49
+    i2v_steps_preview: 8
+    i2v_steps_prod: 12
+    batch_recommended: false
+    notes: "Local syntax, config, and workflow validation without spending GPU compute."
+
+  colab_t4:
+    label: "Google Colab T4 (16 GB VRAM — Basic Compatibility)"
+    min_vram_gb: 8.0
+    max_vram_gb: 19.9
+    recommended_budget_gb: 13.5
+    colab_units_per_hour: 1.96
+    usd_per_hour_est: 0.20
+    supported_video_engines: ["sdxl_only"]
+    default_resolution: [1280, 720]
+    i2v_resolution: [640, 360]
+    i2v_resolution_prod: [640, 360]
+    i2v_frames_preview: 33
+    i2v_frames_prod: 49
+    i2v_steps_preview: 8
+    i2v_steps_prod: 12
+    batch_recommended: false
+    notes: "Not recommended for Wan 2.2 TI2V 5B (needs >=24 GB VRAM)."
+
+  colab_l4:
+    label: "Google Colab L4 (24 GB VRAM, High-RAM — Certified Economic Profile)"
+    min_vram_gb: 20.0
+    max_vram_gb: 34.9
+    recommended_budget_gb: 21.0
+    colab_units_per_hour: 4.82
+    usd_per_hour_est: 0.48
+    supported_video_engines: ["wan22_5b_comfy"]
+    default_resolution: [1080, 1920]
+    i2v_resolution: [480, 832]
+    i2v_resolution_prod: [704, 1280]
+    i2v_frames_preview: 49
+    i2v_frames_prod: 121
+    i2v_steps_preview: 12
+    i2v_steps_prod: 20
+    batch_recommended: true
+    notes: "Certified on NVIDIA L4 (High-RAM 53 GB): 44-63s/clip in preview mode (49f, 480x832 -> 1080x1920)."
+
+  colab_a100:
+    label: "Google Colab A100 (40 GB VRAM, High-RAM — Certified Production Profile)"
+    min_vram_gb: 35.0
+    max_vram_gb: 120.0
+    recommended_budget_gb: 36.0
+    colab_units_per_hour: 11.77
+    usd_per_hour_est: 1.18
+    supported_video_engines: ["wan22_5b_comfy"]
+    default_resolution: [1080, 1920]
+    i2v_resolution: [480, 832]
+    i2v_resolution_prod: [704, 1280]
+    i2v_frames_preview: 49
+    i2v_frames_prod: 121
+    i2v_steps_preview: 12
+    i2v_steps_prod: 20
+    batch_recommended: true
+    notes: "Certified on NVIDIA A100-SXM4-40GB: prod 121f (704x1280 -> 1080x1920) in 141.8s, peak VRAM 28.71 GB."
